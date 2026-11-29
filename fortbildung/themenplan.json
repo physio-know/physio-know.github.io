@@ -648,9 +648,15 @@
      "art": "neu",
      "titel": "Neu: Berufsreform und Direktzugang im Gesetzentwurf",
      "thema": "BMG-Referentenentwurf PhyThBRefG (26.10.2026) und HiB-Entwurf (Anhörung 17.11.2026)"
+    },
+    {
+     "id": "w49-bppv",
+     "kb": "NE07",
+     "art": "kb",
+     "titel": "Schwindel vertieft: Lagerungsmanöver Schritt für Schritt"
     }
    ],
-   "notiz": "Keine Wiederholung fällig (erste fällig in W50), deshalb 4 Krankheitsbilder plus Forschung. Nachgebaut am 29.11.2026, weil der automatische Lauf nicht pushen durfte."
+   "notiz": "Keine Wiederholung fällig (erste fällig in W50), deshalb 4 Krankheitsbilder plus Forschung. Nachgebaut am 29.11.2026, weil der automatische Lauf nicht pushen durfte. w49-bppv auf Brunos Wunsch (29.11.) aus der NE07-Vertiefung, zählt als 1. Wiederholung von NE07."
   },
   {
    "kw": "2026-W48",
@@ -803,8 +809,10 @@
   },
   "NE07": {
    "zuerst": "2026-W47",
-   "wiederholt": [],
-   "faellig": "2026-W50"
+   "wiederholt": [
+    "2026-W49"
+   ],
+   "faellig": "2027-W04"
   },
   "NE11": {
    "zuerst": "2026-W47",

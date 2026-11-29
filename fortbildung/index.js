@@ -10,7 +10,8 @@ window.WDH_INDEX=[
    "Tennisellenbogen",
    "Patellofemorales Schmerzsyndrom",
    "Morbus Parkinson",
-   "Neu: Berufsreform und Direktzugang im Gesetzentwurf"
+   "Neu: Berufsreform und Direktzugang im Gesetzentwurf",
+   "Schwindel vertieft: Lagerungsmanöver Schritt für Schritt"
   ]
  },
  {
