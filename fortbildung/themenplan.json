@@ -616,6 +616,43 @@
  ],
  "wochen": [
   {
+   "kw": "2026-W49",
+   "einheiten": [
+    {
+     "id": "w49-sg",
+     "kb": "SG01",
+     "art": "kb",
+     "titel": "Umknicken: laterale Bandverletzung am Sprunggelenk"
+    },
+    {
+     "id": "w49-eb",
+     "kb": "EB01",
+     "art": "kb",
+     "titel": "Tennisellenbogen"
+    },
+    {
+     "id": "w49-pfss",
+     "kb": "KN03",
+     "art": "kb",
+     "titel": "Patellofemorales Schmerzsyndrom"
+    },
+    {
+     "id": "w49-pk",
+     "kb": "NE02",
+     "art": "kb",
+     "titel": "Morbus Parkinson"
+    },
+    {
+     "id": "w49-reform",
+     "kb": "",
+     "art": "neu",
+     "titel": "Neu: Berufsreform und Direktzugang im Gesetzentwurf",
+     "thema": "BMG-Referentenentwurf PhyThBRefG (26.10.2026) und HiB-Entwurf (Anhörung 17.11.2026)"
+    }
+   ],
+   "notiz": "Keine Wiederholung fällig (erste fällig in W50), deshalb 4 Krankheitsbilder plus Forschung. Nachgebaut am 29.11.2026, weil der automatische Lauf nicht pushen durfte."
+  },
+  {
    "kw": "2026-W48",
    "einheiten": [
     {
@@ -802,11 +839,38 @@
    "wiederholt": [],
    "faellig": "2026-W51",
    "notiz": "Neu aus der Forschung, Karte NE01"
+  },
+  "SG01": {
+   "zuerst": "2026-W49",
+   "wiederholt": [],
+   "faellig": "2026-W52"
+  },
+  "EB01": {
+   "zuerst": "2026-W49",
+   "wiederholt": [],
+   "faellig": "2026-W52"
+  },
+  "KN03": {
+   "zuerst": "2026-W49",
+   "wiederholt": [],
+   "faellig": "2026-W52"
+  },
+  "NE02": {
+   "zuerst": "2026-W49",
+   "wiederholt": [],
+   "faellig": "2026-W52"
+  },
+  "BERUFSREFORM-2026": {
+   "zuerst": "2026-W49",
+   "wiederholt": [],
+   "faellig": "2026-W52",
+   "notiz": "Neu aus der Forschung (Berufspolitik), Stand der Entwürfe Ende 11/2026; bei Wiederholung Verfahrensstand neu prüfen"
   }
  },
  "forschung": [
   "2026-W47: JOSPT CPG Karpaltunnelsyndrom 2026",
   "2026-W47: NICE NG59 Rückzug psychologische Therapie (in WS01)",
-  "2026-W48: AHA/ASA 2026 Leitlinie Schlaganfall-Reha (in NE01)"
+  "2026-W48: AHA/ASA 2026 Leitlinie Schlaganfall-Reha (in NE01)",
+  "2026-W49: Berufsreform PhyThBRefG und HiB-Entwurf (Direktzugang Modellvorhaben, Absetzungen)"
  ]
 }

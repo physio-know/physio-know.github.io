@@ -1,6 +1,19 @@
 /* Wochenliste für Wissen › Wiederholung, neueste zuerst. */
 window.WDH_INDEX=[
  {
+  "kw": "2026-W49",
+  "von": "2026-11-30",
+  "bis": "2026-12-06",
+  "datei": "fortbildung/2026-W49.js",
+  "titel": [
+   "Umknicken: laterale Bandverletzung am Sprunggelenk",
+   "Tennisellenbogen",
+   "Patellofemorales Schmerzsyndrom",
+   "Morbus Parkinson",
+   "Neu: Berufsreform und Direktzugang im Gesetzentwurf"
+  ]
+ },
+ {
   "kw": "2026-W48",
   "von": "2026-11-23",
   "bis": "2026-11-29",
