@@ -1,6 +1,19 @@
 /* Wochenliste für Wissen › Wiederholung, neueste zuerst. */
 window.WDH_INDEX=[
  {
+  "kw": "2026-W50",
+  "von": "2026-12-07",
+  "bis": "2026-12-13",
+  "datei": "fortbildung/2026-W50.js",
+  "titel": [
+   "Lumbale Spinalkanalstenose",
+   "Frozen Shoulder (Wiederholung)",
+   "Vordere Kreuzbandruptur",
+   "Distale Radiusfraktur",
+   "Neu: Welches Training stärkt die Knochen?"
+  ]
+ },
+ {
   "kw": "2026-W49",
   "von": "2026-11-30",
   "bis": "2026-12-06",

@@ -616,6 +616,43 @@
  ],
  "wochen": [
   {
+   "kw": "2026-W50",
+   "einheiten": [
+    {
+     "id": "w50-ws03",
+     "kb": "WS03",
+     "art": "kb",
+     "titel": "Lumbale Spinalkanalstenose"
+    },
+    {
+     "id": "w50-fs",
+     "kb": "SH04",
+     "art": "wdh",
+     "titel": "Frozen Shoulder (Wiederholung)"
+    },
+    {
+     "id": "w50-vkb",
+     "kb": "KN04",
+     "art": "kb",
+     "titel": "Vordere Kreuzbandruptur"
+    },
+    {
+     "id": "w50-radius",
+     "kb": "HG01",
+     "art": "kb",
+     "titel": "Distale Radiusfraktur"
+    },
+    {
+     "id": "w50-knochen",
+     "kb": "IM08",
+     "art": "neu",
+     "titel": "Neu: Welches Training stärkt die Knochen?",
+     "thema": "Lu 2026, BMJ-Netzwerk-Metaanalyse Training und Knochendichte (09.09.2026)"
+    }
+   ],
+   "notiz": "Erste fällige Wiederholungen (alle W47-Themen). Ältestes zuerst: SH04, ergänzt um Meng 2026 (BMJ-NMA, 04.11.2026). Übrige W47-Themen bleiben fällig und kommen in den nächsten Wochen. Neu-Bilder: Stenose-MRT, VKB-MRT, Colles-Röntgen; FS nutzt die W47-Bilder."
+  },
+  {
    "kw": "2026-W49",
    "einheiten": [
     {
@@ -766,8 +803,11 @@
  "themen": {
   "SH04": {
    "zuerst": "2026-W47",
-   "wiederholt": [],
-   "faellig": "2026-W50"
+   "wiederholt": [
+    "2026-W50"
+   ],
+   "faellig": "2027-W05",
+   "notiz": "1. Wiederholung W50 mit Meng 2026 BMJ-NMA"
   },
   "WS01": {
    "zuerst": "2026-W47",
@@ -873,12 +913,34 @@
    "wiederholt": [],
    "faellig": "2026-W52",
    "notiz": "Neu aus der Forschung (Berufspolitik), Stand der Entwürfe Ende 11/2026; bei Wiederholung Verfahrensstand neu prüfen"
+  },
+  "WS03": {
+   "zuerst": "2026-W50",
+   "wiederholt": [],
+   "faellig": "2026-W53"
+  },
+  "KN04": {
+   "zuerst": "2026-W50",
+   "wiederholt": [],
+   "faellig": "2026-W53"
+  },
+  "HG01": {
+   "zuerst": "2026-W50",
+   "wiederholt": [],
+   "faellig": "2026-W53"
+  },
+  "KNOCHEN-TRAINING-2026": {
+   "zuerst": "2026-W50",
+   "wiederholt": [],
+   "faellig": "2026-W53",
+   "notiz": "Neu aus der Forschung, Karte IM08 (Lu 2026 BMJ)"
   }
  },
  "forschung": [
   "2026-W47: JOSPT CPG Karpaltunnelsyndrom 2026",
   "2026-W47: NICE NG59 Rückzug psychologische Therapie (in WS01)",
   "2026-W48: AHA/ASA 2026 Leitlinie Schlaganfall-Reha (in NE01)",
-  "2026-W49: Berufsreform PhyThBRefG und HiB-Entwurf (Direktzugang Modellvorhaben, Absetzungen)"
+  "2026-W49: Berufsreform PhyThBRefG und HiB-Entwurf (Direktzugang Modellvorhaben, Absetzungen)",
+  "2026-W50: Lu 2026 BMJ-NMA Training und Knochendichte (in IM08); Meng 2026 BMJ-NMA Frozen Shoulder (in SH04-Wiederholung)"
  ]
 }
