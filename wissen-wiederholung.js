@@ -15,7 +15,7 @@ function jSchr(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}
 function laeufe(){var L=jLes(LKEY,null);if(!Array.isArray(L)){L=[];var R=lesen();Object.keys(R).forEach(function(id){var r=R[id];if(r&&r.datum&&r.total)L.push({d:r.datum,id:id,t:"",r:r.right||0,n:r.total,w:r.reps||0})});L.sort(function(a,b){return a.d<b.d?-1:1});jSchr(LKEY,L)}return L}
 function offen(id){var P=jLes(PKEY,{});return P&&P[id]||null}
 function offenWeg(id){var P=jLes(PKEY,{});if(P&&P[id]){delete P[id];jSchr(PKEY,P)}}
-function offenText(o){return o.f?"Angefangen, Frage "+o.f+" von "+o.n:"Angefangen, in der Wiederholung"}
+function offenText(o){return o.f?"Angefangen, Frage "+o.f+" von "+o.n:"Angefangen, in der Übungsrunde"}
 function monatStat(m){var L=laeufe(),M=[],s={l:0,e:{},n:0,r:0,w:0,wd:0,u:{}};
  L.forEach(function(x,i){if(!x.d||x.d.slice(0,7)!==m)return;s.l++;s.e[x.id]=1;s.n+=x.n;s.r+=x.r;s.w+=x.w;
   if(L.slice(0,i).some(function(y){return y.id===x.id}))s.wd++;
@@ -25,7 +25,7 @@ function monatStat(m){var L=laeufe(),M=[],s={l:0,e:{},n:0,r:0,w:0,wd:0,u:{}};
 function monatName(m){return MON[+m.slice(5,7)-1]+" "+m.slice(0,4)}
 function monatBlock(m,titel,cls){var s=monatStat(m);
  if(!s)return `<section class="wd-mon${cls||""}"><h2>${E(titel)}</h2><p class="wd-mon-s">In diesem Monat noch kein Quiz beendet.</p></section>`;
- return `<section class="wd-mon${cls||""}"><h2>${E(titel)}</h2><div class="wd-mon-g"><div><b>${s.l}</b><small>Durchläufe</small></div><div><b>${s.ein}</b><small>Einheiten</small></div><div><b>${s.pct} %</b><small>auf Anhieb richtig</small></div><div><b>${s.f}</b><small>Fehler in Runde 1</small></div><div><b>${s.w}</b><small>Wiederholungen nötig</small></div><div><b>${s.wd}</b><small>Einheiten erneut gemacht</small></div></div>${s.schwach.length?`<p class="wd-mon-s">Am meisten Fehler: ${s.schwach.map(function(u){return E(u.t)+" ("+u.r+"/"+u.n+")"}).join(" · ")}</p>`:""}</section>`}
+ return `<section class="wd-mon${cls||""}"><h2>${E(titel)}</h2><div class="wd-mon-g"><div><b>${s.l}</b><small>Durchläufe</small></div><div><b>${s.ein}</b><small>Einheiten</small></div><div><b>${s.pct} %</b><small>auf Anhieb richtig</small></div><div><b>${s.f}</b><small>Fehler in Runde 1</small></div><div><b>${s.w}</b><small>Fragen nachgeübt</small></div><div><b>${s.wd}</b><small>Einheiten erneut gemacht</small></div></div>${s.schwach.length?`<p class="wd-mon-s">Am meisten Fehler: ${s.schwach.map(function(u){return E(u.t)+" ("+u.r+"/"+u.n+")"}).join(" · ")}</p>`:""}</section>`}
 function lade(src,cb){if(ladend[src])return;ladend[src]=1;var s=document.createElement("script");s.src=src;s.onload=cb||null;s.onerror=function(){ladend[src]=0};document.head.append(s)}
 function index(){if(window.WDH_INDEX){IDX=window.WDH_INDEX;return IDX}lade("fortbildung/index.js?t="+Date.now(),function(){IDX=window.WDH_INDEX||[];if(WI_st.modus==="wdh")WI_zeige()});return null}
 var PFADE={pnf:"fortbildung/techniken-pnf.js",tape:"fortbildung/techniken-tape.js",studien:"fortbildung/techniken-studien.js"},PFAD_NAME={pnf:"PNF",tape:"Tape",studien:"Studien"};
@@ -35,7 +35,7 @@ function heuteKw(){var d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMon
 function aktuelleKw(){var k=heuteKw(),l=IDX||[];if(l.some(function(x){return x.kw===k}))return k;var f=l.filter(function(x){return x.kw<=k});return(f[0]||l[0]||{}).kw}
 function tag(){return["so","mo","di","mi","do","fr","sa"][new Date().getDay()]}
 function datum(iso){var p=String(iso||"").split("-");return p.length===3?(+p[2])+"."+(+p[1])+".":""}
-var ART={kb:"Krankheitsbild",neu:"Neu aus der Forschung",wdh:"Wiederholung",ana:"Anatomie",grund:"Grundlagen",tech:"Technik",anw:"Anwendung",fall:"Fallquiz",pruef:"Prüfung"};
+var ART={kb:"Krankheitsbild",neu:"Neu aus der Forschung",wdh:"Auffrischung",ana:"Anatomie",grund:"Grundlagen",tech:"Technik",anw:"Anwendung",fall:"Fallquiz",pruef:"Prüfung"};
 var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',no:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M7 7l10 10M17 7L7 17"/></svg>',
  pfeil:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
@@ -45,11 +45,12 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wi-portal .wk-seg{max-width:100%;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
 .wi-portal .wk-seg::-webkit-scrollbar{display:none}
 .wi-portal .wk-seg button{flex:none;white-space:nowrap}
-.wd-kblink{border:0;background:none;padding:0;font:inherit;color:var(--tape);font-weight:600;cursor:pointer}
+.wd-kblink{border:0;background:none;padding:0;font:inherit;color:var(--tape);font-weight:600;cursor:pointer;position:relative}
+.wd-kblink::after,.wd-i::after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;transform:translateY(-50%)}
 .wd-toc{position:sticky;top:-8px;box-shadow:0 -12px 0 var(--grund);z-index:3;margin:14px calc(-1 * clamp(16px,4.5vw,56px)) 6px;padding:8px clamp(16px,4.5vw,56px) 0;background:color-mix(in srgb,var(--grund) 88%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px)}
 .wd-toc-l{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
 .wd-toc-l::-webkit-scrollbar{display:none}
-.wd-toc-l button{flex:none;border:0;border-radius:999px;padding:8px 14px;min-height:36px;background:var(--flaeche);color:var(--schrift2);font:inherit;font-weight:600;font-size:.875rem;cursor:pointer;white-space:nowrap;transition:background-color 200ms ease,color 200ms ease,transform 140ms ease-out}
+.wd-toc-l button{flex:none;border:0;border-radius:999px;padding:8px 14px;min-height:44px;background:var(--flaeche);color:var(--schrift2);font:inherit;font-weight:600;font-size:.875rem;cursor:pointer;white-space:nowrap;transition:background-color 200ms ease,color 200ms ease,transform 140ms ease-out}
 .wd-toc-l button:active{transform:scale(.97)}
 .wd-toc-l .wd-toc-q{color:var(--tape);box-shadow:inset 0 0 0 1.5px var(--tape);background:transparent}
 .wd-toc-l button.an{background:var(--tape);color:var(--flaeche)}
@@ -75,8 +76,8 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 @keyframes wd-auf{from{opacity:0}}
 @keyframes wd-gross{from{opacity:0;transform:scale(.96)}}
 @media (prefers-reduced-motion:reduce){.wd-anim .wd-k{opacity:1;transform:none;transition:none}.wd-anim .wd-bars em{transform:none;transition:none}.wd-lupe,.wd-lupe img{animation:none}}
-.wd-zweig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
-.wd-zweig button{border:0;border-radius:16px;background:var(--flaeche);color:var(--schrift);font:inherit;text-align:left;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow 180ms ease,transform 140ms ease-out}
+.wd-zweig{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.wd-zweig button{flex:1 1 0;border:0;border-radius:16px;background:var(--flaeche);color:var(--schrift);font:inherit;text-align:left;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow 180ms ease,transform 140ms ease-out}
 .wd-zweig button:active{transform:scale(.98)}
 .wd-zweig button b{font-size:1rem}.wd-zweig button small{color:var(--schrift2);font-size:.8125rem}
 .wd-zweig button[aria-selected="true"]{box-shadow:inset 0 0 0 2px var(--tape)}
@@ -97,6 +98,13 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wd-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .wd-e{display:grid;grid-template-columns:44px 64px minmax(0,1fr) 20px;align-items:center;gap:14px;border:0;background:var(--flaeche);border-radius:20px;padding:14px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .16s ease-out}
 .wd-e:active{transform:scale(.97)}
+.wd-ew{position:relative;display:grid}
+.wd-ew>.wd-e{height:100%;padding-right:96px}
+.wd-ew>.wd-e>svg{display:none}
+.wd-eq{position:absolute;right:14px;top:50%;transform:translateY(-50%);min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--seite);color:var(--tape);font:inherit;font-weight:700;font-size:.9375rem;cursor:pointer;transition:transform 140ms ease-out,background-color 160ms ease}
+.wd-eq:active{transform:translateY(-50%) scale(.96)}
+@media (hover:hover) and (pointer:fine){.wd-eq:hover{background:color-mix(in srgb,var(--tape) 14%,var(--seite))}}
+.wd-eq:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
 .wd-nr{width:44px;height:44px;border-radius:14px;background:var(--seite);display:grid;place-items:center;font-weight:800;font-size:1.125rem;color:var(--schrift2);font-variant-numeric:tabular-nums}
 .wd-e.fertig .wd-nr{background:#C9E86B;color:#2E3236}
 .wd-t{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -106,14 +114,15 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wd-e>svg{color:var(--schrift2)}
 .wd-heute{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--tape);color:var(--flaeche);font-size:.75rem;font-weight:700;vertical-align:1px}
 .wd-frueher{margin-top:26px}
-.wd-i{font:inherit;color:var(--tape);font-weight:600;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;-webkit-tap-highlight-color:transparent;transition:background-color 150ms ease}
-.wd-i:hover,.wd-i[aria-expanded="true"]{background:color-mix(in srgb,var(--tape) 12%,transparent)}
+.wd-i{font:inherit;color:var(--tape);font-weight:600;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:3px;border-radius:4px;position:relative;-webkit-tap-highlight-color:transparent;transition:background-color 150ms ease}
+@media (hover:hover) and (pointer:fine){.wd-i:hover{background:color-mix(in srgb,var(--tape) 12%,transparent)}}
+.wd-i[aria-expanded="true"]{background:color-mix(in srgb,var(--tape) 12%,transparent)}
 .wd-pop{position:fixed;inset:0;z-index:60;pointer-events:none}
 .wd-pop-k{position:fixed;pointer-events:auto;background:var(--flaeche);color:var(--schrift);border-radius:16px;padding:16px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.18),0 0 0 1px var(--linie);max-height:60vh;overflow:auto}
 .wd-pop-k h3{font-size:1rem;margin:0 28px 6px 0}
 .wd-pop-t p{font-size:.9375rem;line-height:1.5;margin:6px 0}
-.wd-pop-q{font-size:.75rem!important;color:var(--schrift2)}
-.wd-pop-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:var(--grund);color:var(--schrift2);font-size:1.25rem;line-height:1;cursor:pointer}
+.wd-pop-q{font-size:.8125rem!important;color:var(--schrift2)}
+.wd-pop-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:50%;background:var(--grund);color:var(--schrift2);font-size:1.25rem;line-height:1;cursor:pointer}
 .wd-mon{margin-top:26px;padding:18px;border-radius:18px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie)}
 .wd-mon.neu{margin:18px 0 0;box-shadow:inset 0 0 0 2px var(--tape)}
 .wd-mon h2{font-size:1.125rem;margin:0 0 12px}
@@ -125,7 +134,7 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wq-zahl{margin:14px 0 4px}
 .wd-offen{display:block;font-style:normal;color:var(--tape);font-weight:700}
 @media(max-width:520px){.wd-mon-g{grid-template-columns:repeat(2,1fr)}}
-.wd-frueher summary{cursor:pointer;font-weight:700;color:var(--tape);padding:6px 0;list-style:none}
+.wd-frueher summary{cursor:pointer;font-weight:700;color:var(--tape);padding:6px 0;min-height:44px;display:flex;align-items:center;list-style:none}
 .wd-frueher summary::-webkit-details-marker{display:none}
 .wd-hinweis{color:var(--schrift2);font-size:.875rem;margin:14px 0 0;max-width:62ch}
 .wd-k p,.wd-k li{line-height:1.55}
@@ -141,14 +150,15 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wd-tab div:nth-child(odd){font-weight:700}
 .wd-figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:10px}
 .wd-figs figure{margin:0}
+.wd-figs figure:only-child{grid-column:1/-1;max-width:600px}
 .wd-figs img{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:1/1;object-fit:contain}
 .wd-figs img.hoch{aspect-ratio:auto;background:none}
 .wd-figs figcaption{font-size:.875rem;color:var(--schrift2);line-height:1.45;margin-top:8px}
 .wd-figs figcaption b{color:var(--schrift)}
 .wd-pfadwahl{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:var(--seite);margin:14px 0 0}
-.wd-pfadwahl button{border:0;border-radius:999px;background:none;color:var(--schrift2);font:inherit;font-size:.9375rem;font-weight:700;padding:8px 22px;cursor:pointer}
+.wd-pfadwahl button{border:0;border-radius:999px;background:none;color:var(--schrift2);font:inherit;font-size:.9375rem;font-weight:700;padding:8px 22px;min-height:44px;cursor:pointer}
 .wd-pfadwahl button[aria-selected="true"]{background:var(--flaeche);color:var(--schrift);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.wd-pfad{background:var(--flaeche);border-radius:18px;padding:14px 16px;margin:14px 0 2px;display:grid;gap:8px}.wd-pfad b{display:block;font-size:1.0625rem}.wd-pfad span,.wd-pfad small{color:var(--schrift2);font-size:.8125rem}.wd-pfad-bar{display:block;height:8px;border-radius:9px;background:var(--seite);overflow:hidden}.wd-pfad-bar em{display:block;height:100%;background:#C9E86B;border-radius:9px;transition:width 400ms cubic-bezier(.23,1,.32,1)}
+.wd-pfad{background:var(--flaeche);border-radius:18px;padding:14px 16px;margin:14px 0 2px;display:grid;gap:8px}.wd-pfad b{display:block;font-size:1.0625rem}.wd-pfad span,.wd-pfad small{color:var(--schrift2);font-size:.8125rem}.wd-pfad-bar{display:block;height:8px;border-radius:9px;background:var(--seite);overflow:hidden}.wd-pfad-bar em{display:block;height:100%;background:#C9E86B;border-radius:9px;transform-origin:left;transition:transform 400ms cubic-bezier(.23,1,.32,1)}
 .wd-e.bald{opacity:.55;cursor:default;box-shadow:none}.wd-e.bald .wd-th{background:var(--seite)}
 .wd-s{counter-reset:s;list-style:none;padding:0;margin:8px 0}.wd-s li{counter-increment:s;position:relative;padding-left:34px;margin:9px 0;line-height:1.5}.wd-s li:before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--tape);color:var(--flaeche);display:grid;place-items:center;font-weight:700;font-size:.8125rem}
 .wd-skizze{margin:12px 0}.wd-skizze img{width:100%;max-width:640px;display:block;border-radius:14px;background:var(--seite)}.wd-skizze figcaption{font-size:.8125rem;color:var(--schrift2);margin-top:6px}.wd-skizze b{color:var(--schrift)}
@@ -156,7 +166,7 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wd-kurs{border-left:4px solid #C9E86B;background:color-mix(in srgb,#C9E86B 14%,var(--flaeche));border-radius:12px;padding:10px 14px;margin:12px 0}.wd-kurs b{display:block}.wd-kase{border-left-color:#7FA7D9;background:color-mix(in srgb,#7FA7D9 12%,var(--flaeche))}.wd-kase small{display:block;color:var(--schrift2);font-size:.8125rem}.wd-kurs ul{margin:6px 0 0;padding-left:18px}.wd-kurs li{margin:4px 0;line-height:1.5}
 @media(max-width:500px){.wd-zweig button{padding:10px}.wd-zweig button small{font-size:.75rem}}
 .wd-merk{background:color-mix(in srgb,#C9E86B 30%,var(--flaeche));border-radius:14px;padding:12px 14px;margin-top:10px;line-height:1.5}
-.wd-quellen{font-size:.8125rem;color:var(--schrift2);line-height:1.5}
+.wd-quellen{font-size:.875rem;color:var(--schrift2);line-height:1.6}
 .wd-start{display:flex;align-items:center;gap:12px;background:var(--flaeche);border-radius:20px;padding:12px;margin:18px 0 0;box-shadow:0 6px 24px rgba(0,0,0,.12)}
 .wd-teil{flex:none;width:48px;height:48px;border:0;border-radius:14px;background:var(--seite);color:var(--schrift);display:grid;place-items:center;cursor:pointer;transition:transform 140ms ease-out}
 .wd-teil:active{transform:scale(.97)}
@@ -184,6 +194,10 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wq-img img{display:block;width:100%;max-height:36vh;object-fit:contain}
 .wq-opts{display:grid;gap:10px}
 .wq-opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 14px;text-align:left;font:inherit;font-size:1rem;line-height:1.35;color:var(--schrift);background:var(--flaeche);border:2px solid transparent;border-radius:14px;cursor:pointer;transition:transform 140ms ease-out,border-color 160ms ease,background-color 160ms ease,opacity 200ms ease;animation:wq-in 300ms var(--eo) var(--d) backwards}
+html[data-theme="dark"] .wq{--ok:#5ED17A;--no:#FF7A6E;--okbg:#1E2D22;--nobg:#3A2220}
+html[data-theme="dark"] .wq-opt.isok,html[data-theme="dark"] .wq-opt.isno,html[data-theme="dark"] .wq-sheet{color:var(--schrift)}
+html[data-theme="dark"] .wq-cmp div,html[data-theme="dark"] .wq-verdict em{background:var(--flaeche)}
+html[data-theme="dark"] .wq-opt.isok .wq-key,html[data-theme="dark"] .wq-opt.isno .wq-key,html[data-theme="dark"] .wq-sheet.ok .wq-go{color:#1A1A1A}
 @keyframes wq-in{from{opacity:0;transform:translateY(8px)}}
 @media (hover:hover) and (pointer:fine){.wq-opt:hover{border-color:var(--tape)}}
 .wq-key{flex:none;width:30px;height:30px;border-radius:9px;background:var(--seite);display:grid;place-items:center;font-size:.875rem;font-weight:700;color:var(--schrift2)}
@@ -200,9 +214,10 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wq-opt.isno{border-color:var(--no);background:var(--nobg);color:#2b1210}
 .wq-opt.isno .wq-key{background:var(--no);color:#fff}
 .wq-opt.isno .wq-st{color:var(--no)}
-.wq-sheet{position:fixed;left:0;right:0;bottom:0;z-index:10051;background:var(--okbg);color:#14251b;transform:translateY(105%);transition:transform 180ms ease-in;box-shadow:0 -8px 30px rgba(0,0,0,.14);border-radius:22px 22px 0 0;max-height:62vh;overflow-y:auto}
+.wq-sheet{position:fixed;left:0;right:0;bottom:0;z-index:10051;background:var(--okbg);color:#14251b;transform:translateY(105%);transition:transform 160ms ease-out;box-shadow:0 -8px 30px rgba(0,0,0,.14);border-radius:22px 22px 0 0;max-height:62vh;overflow-y:auto}
 .wq-sheet.on{transform:none;transition:transform 300ms var(--drawer)}
-.wq-sheet.no{background:var(--nobg);color:#2b1210}
+.wq-sheet.no{background:var(--flaeche);color:var(--schrift);box-shadow:inset 0 3px 0 var(--no),0 -8px 30px rgba(0,0,0,.14)}
+.wq-sheet.no .wq-cmp div{background:var(--grund)}
 .wq-sin{max-width:680px;margin:0 auto;padding:20px clamp(16px,4vw,24px) calc(18px + env(safe-area-inset-bottom))}
 .wq-verdict{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.5rem}
 .wq-sheet.ok .wq-verdict{color:var(--ok)}.wq-sheet.no .wq-verdict{color:var(--no)}
@@ -221,11 +236,13 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 @media(prefers-reduced-motion:reduce){.wb.rein,.wb-m{animation:none}.wb-k{transform:none!important}}
 .wq-why{font-size:.96875rem;line-height:1.55;margin:12px 0 16px}
 .wq-sheet .wq-go{width:100%;color:#fff}
-.wq-sheet.ok .wq-go{background:var(--ok)}.wq-sheet.no .wq-go{background:var(--no)}
+.wq-sheet.ok .wq-go{background:var(--ok)}.wq-sheet.no .wq-go{background:var(--tape);color:var(--flaeche)}
 .wq-mid{text-align:center;padding-top:6vh}
 .wq-mid p{max-width:44ch;margin:0 auto 26px;color:var(--schrift2);line-height:1.5}
-.wq-big{font-weight:800;font-size:clamp(4rem,18vw,6rem);line-height:1;font-variant-numeric:tabular-nums}
-.wq-big span{font-size:.45em;color:var(--schrift2)}
+.wq-runde{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 14px}
+.wq-runde span{background:var(--flaeche);border-radius:999px;padding:8px 16px;font-size:.9375rem;color:var(--schrift2)}
+.wq-runde span.ueb{box-shadow:inset 0 0 0 2px var(--tape);color:var(--schrift)}
+.wq-runde b{color:var(--schrift);font-size:1.125rem;font-variant-numeric:tabular-nums;margin-right:3px}
 .wq-ausw{border-radius:16px;overflow:hidden;margin-bottom:6px;background:#2E3236;min-height:120px}
 .wq-miss{margin:22px 0}
 .wq-miss h4{font-size:1rem;margin:0 0 8px}
@@ -241,16 +258,16 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 /* ---------- Seiten im Reiter Wissen ---------- */
 function status(id){var r=lesen()[id];return r?`${r.right}/${r.total} auf Anhieb`:""}
 function karte(e,i,w){if(e.bald)return `<div class="wd-e bald" aria-disabled="true"><span class="wd-nr">${i+1}</span><i class="wd-th"></i><span class="wd-t"><small>${E(ART[e.art]||"")}</small><b>${E(e.titel)}</b><span>kommt bald · ca. ${E(e.min||8)} min</span></span></div>`;var r=lesen()[e.id],o=offen(e.id),heute=w&&w.plan&&w.plan[tag()]===e.id&&w.kw===heuteKw();
- return `<button class="wd-e${r?" fertig":""}" data-wdh="${E(e.id)}" data-kw="${E(w.kw)}"><span class="wd-nr">${r?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':i+1}</span>${titelBild(e)?`<img class="wd-th" src="${E(titelBild(e))}" alt="" loading="lazy">`:`<i class="wd-th"></i>`}<span class="wd-t"><small>${E(ART[e.art]||"")}${heute?'<span class="wd-heute">Heute dran</span>':""}</small><b>${E(e.titel)}</b><span>${o?`<em class="wd-offen">${E(offenText(o))}</em>`:""}${r?E(status(e.id))+" · "+E(e.min||8)+" min":"ca. "+E(e.min||8)+" min lesen · "+E((e.fragen||[]).length)+" Fragen"}</span></span>${ICO.pfeil}</button>`}
+ return `<div class="wd-ew"><button class="wd-e${r?" fertig":""}" data-wdh="${E(e.id)}" data-kw="${E(w.kw)}"><span class="wd-nr">${r?'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':i+1}</span>${titelBild(e)?`<img class="wd-th" src="${E(titelBild(e))}" alt="" loading="lazy">`:`<i class="wd-th"></i>`}<span class="wd-t"><small>${E(ART[e.art]||"")}${heute?'<span class="wd-heute">Heute dran</span>':""}</small><b>${E(e.titel)}</b><span>${o?`<em class="wd-offen">${E(offenText(o))}</em>`:""}${r?E(status(e.id))+" · "+E(e.min||8)+" min":"ca. "+E(e.min||8)+" min lesen · "+E((e.fragen||[]).length)+" Fragen"}</span></span>${ICO.pfeil}</button>`+((e.fragen||[]).length?`<button class="wd-eq" data-wdhquiz="${E(e.id)}" data-kw="${E(w.kw)}" aria-label="Quiz: ${E(e.titel)}">Quiz</button>`:"")+`</div>`}
 function pfadListe(){var pk=PFADE[WI_st.wdhPfad]?WI_st.wdhPfad:"pnf",w=woche(pk),wahl=`<div class="wd-pfadwahl" role="tablist">${Object.keys(PFADE).map(function(k){return `<button role="tab" data-pfadwahl="${k}" aria-selected="${k===pk}">${E(PFAD_NAME[k])}</button>`}).join("")}</div>`;if(!w)return wahl+`<p class="wd-hinweis">Lade die Einheiten …</p>`;if(!w)return `<p class="wd-hinweis">Lade die Einheiten …</p>`;
  var T=w.techniken||[],R=lesen(),fertig=T.filter(function(e){return !e.bald&&R[e.id]}).length,da=T.filter(function(e){return !e.bald}).length;
-var h=wahl+`<div class="wd-pfad"><div><b>${E(w.titel)}</b><span>${E(w.unter||"")}</span></div><i class="wd-pfad-bar"><em style="width:${Math.round(fertig/Math.max(T.length,1)*100)}%"></em></i><small>${fertig} von ${T.length} erledigt${da<T.length?` · ${da} schon da, die übrigen folgen`:""}</small></div>`;
+var h=wahl+`<div class="wd-pfad"><div><b>${E(w.titel)}</b><span>${E(w.unter||"")}</span></div><i class="wd-pfad-bar"><em style="transform:scaleX(${(fertig/Math.max(T.length,1)).toFixed(3)})"></em></i><small>${fertig} von ${T.length} erledigt${da<T.length?` · ${da} schon da, die übrigen folgen`:""}</small></div>`;
  Object.keys(w.bloecke||{}).forEach(function(k){var L=T.filter(function(e){return e.block===k});if(!L.length)return;
   h+=`<div class="wd-woche"><h2>${E(k)} · ${E(w.bloecke[k])}</h2></div><div class="wd-liste">${L.map(function(e){return karte(e,T.indexOf(e),w)}).join("")}</div>`});
  return h+`<p class="wd-hinweis">Die Einheiten bauen aufeinander auf, du kannst aber frei springen. Was du im Quiz falsch hattest, kommt am Ende nochmal.</p>`}
 function seiteListe(){
  var l=index(),z=WI_st.wdhZweig==="ana"||WI_st.wdhZweig==="tech"?WI_st.wdhZweig:"kl",feld=z==="ana"?"anatomie":"einheiten";
- var kopf=`<div class="wi-seite"><button class="wi-zur" data-a="zu">‹ Mehr</button><h1>Wissen</h1><p class="wi-unter">Wiederholung · jede Woche neue Einheiten mit Quiz</p>${WI_umschWdh()}
+ var kopf=`<div class="wi-seite"><button class="wi-zur" data-a="zu">‹ Mehr</button><h1>Wissen</h1><p class="wi-unter">Jede Woche neue Einheiten mit Quiz</p>${WI_umschWdh()}
  <div class="wd-zweig" role="tablist"><button role="tab" data-zweig="kl" aria-selected="${z==="kl"}"><b>Krankheitslehre</b><small>Krankheitsbilder und Forschung</small></button><button role="tab" data-zweig="ana" aria-selected="${z==="ana"}"><b>Anatomie</b><small>Gelenke und Regionen</small></button><button role="tab" data-zweig="tech" aria-selected="${z==="tech"}"><b>Techniken</b><small>PNF, Tape, Studien</small></button></div>`;
  if(z==="tech")return kopf+pfadListe()+`</div>`;
  if(!l)return kopf+`<p class="wd-hinweis">Lade die Einheiten …</p></div>`;
@@ -269,7 +286,7 @@ function seiteListe(){
 /* Begriffe mit Zusatzerklärung: im Text [[sichtbarer Text|schluessel]], Erklärung in einheit.info[schluessel] = {t, x} */
 var aktE=null;
 function OHNE(x){return String(x==null?"":x).replace(/\[\[([^|\]]+)\|[^\]]+\]\]/g,"$1")}
-function TX(x){var info=aktE&&aktE.info||{};return E(x).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,function(m,t,k){return info[k]?`<button type="button" class="wd-i" data-info="${k}" aria-haspopup="dialog">${t}</button>`:t})}
+function TX(x){var info=aktE&&aktE.info||{};return E(String(x==null?"":x).replace(/\s*\((?:[A-Z]{2}\d{2}(?:,\s*)?)+\)/g,"")).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,function(m,t,k){return info[k]?`<button type="button" class="wd-i" data-info="${k}" aria-haspopup="dialog">${t}</button>`:t})}
 var musN=0;function block(b){var h=b.t?`<h3>${E(b.t)}</h3>`:"";
  (b.p||[]).forEach(function(x){h+=`<p>${TX(x)}</p>`});
  if(b.l)h+=`<ul>${b.l.map(function(x){return `<li>${TX(x)}</li>`}).join("")}</ul>`;
@@ -292,7 +309,7 @@ function seiteEinheit(kw,id){var w=woche(kw),e=w&&alleE(w).find(function(x){retu
  if(!e)return seiteListe();
  aktE=e;var r=lesen()[id],o=offen(id),ab=e.abschnitte||[],merk=[];
  ab.forEach(function(a){(a.b||[a]).forEach(function(b){if(b.merk)merk.push(b.merk)})});
- var h=`<div class="wi-seite wd-einheit"><button class="wi-zur" data-a="wdh-liste">‹ Wiederholung</button>${titelBild(e)?`<div class="wd-hero"><img src="${E(titelBild(e))}" alt=""></div>`:""}<h1>${E(e.titel)}</h1><p class="wi-unter">${E(ART[e.art]||"")}${PFAD_NAME[kw]?" · "+PFAD_NAME[kw]:""} · ca. ${E(e.min||8)} min · ${E(e.fragen.length)} Fragen${e.kb?` · <button class="wd-kblink" data-kbid="${E(e.kb)}">Zum Krankheitsbild</button>`:""}</p>`;
+ var h=`<div class="wi-seite wd-einheit"><button class="wi-zur" data-a="wdh-liste">‹ Lernen</button>${titelBild(e)?`<div class="wd-hero"><img src="${E(titelBild(e))}" alt=""></div>`:""}<h1>${E(e.titel)}</h1><p class="wi-unter">${E(ART[e.art]||"")}${PFAD_NAME[kw]?" · "+PFAD_NAME[kw]:""} · ca. ${E(e.min||8)} min · ${E(e.fragen.length)} Fragen${e.kb?` · <button class="wd-kblink" data-kbid="${E(e.kb)}">Zum Krankheitsbild</button>`:""}</p>`;
  h+=`<div class="wd-toc" role="navigation" aria-label="Kapitel"><div class="wd-toc-l">${ab.map(function(a,i){return `<button data-wdhgo="${i}">${E(kurzTitel(a.t))}</button>`}).join("")}</div><i class="wd-lese"><em></em></i></div>`;
  if(merk.length)h+=`<section class="wd-kurz"><h2>Kurz gemerkt</h2><ul>${merk.map(function(m){return `<li>${TX(m)}</li>`}).join("")}</ul></section>`;
  ab.forEach(function(a,i){h+=`<section class="wi-karte wd-k" id="wd-s${i}" data-i="${i}"><h2>${E(a.t)}</h2>${(a.b||[a]).map(function(b){return block(b===a?{p:a.p,l:a.l,tab:a.tab,fig:a.fig,merk:a.merk,bars:a.bars}:b)}).join("")}</section>`});
@@ -354,7 +371,7 @@ async function pdfBauen(e){
  function text(t,gr,stil,c,ab){doc.setFont("helvetica",stil||"normal");doc.setFontSize(gr);farbe(c||ANT);var z=doc.splitTextToSize(T(t),ab||B),lh=gr*.42;z.forEach(function(l){platz(lh);doc.text(l,M+(B-(ab||B)),y+lh*.8);y+=lh});return z.length*lh}
  // Kopf
  doc.setFillColor(LIM[0],LIM[1],LIM[2]);doc.roundedRect(M,y,46,7,3.5,3.5,"F");doc.setFont("helvetica","bold");doc.setFontSize(8.5);farbe(ANT);doc.text(T(ART[e.art]||"Wiederholung"),M+23,y+4.8,{align:"center"});y+=13;
- text(e.titel,24,"bold");y+=2;text("Kurze Wiederholung, ca. "+(e.min||8)+" min lesen · Quiz mit "+e.fragen.length+" Fragen",10,"normal",GR);y+=6;
+ text(e.titel,24,"bold");y+=2;text("Lerneinheit, ca. "+(e.min||8)+" min lesen · Quiz mit "+e.fragen.length+" Fragen",10,"normal",GR);y+=6;
  (e.abschnitte||[]).forEach(function(a){
   platz(16);doc.setDrawColor(LINIE[0],LINIE[1],LINIE[2]);doc.setLineWidth(.3);doc.line(M,y,W-M,y);y+=6;text(a.t,14,"bold");y+=2;
   (a.b||[a]).forEach(function(b){
@@ -395,10 +412,10 @@ async function pdfBauen(e){
  neu();text("Lösungen",20,"bold");y+=4;
  e.fragen.forEach(function(q,n){doc.setFontSize(10.5);var z=doc.splitTextToSize(T(q[3]),B-12);platz(10+z.length*4.4);doc.setFillColor(LIM[0],LIM[1],LIM[2]);doc.circle(M+3.5,y+3.3,3.5,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);farbe(ANT);doc.text(String(n+1),M+3.5,y+4.6,{align:"center"});doc.setFontSize(10.5);doc.text(doc.splitTextToSize(T(L[q[2]]+"  "+q[1][q[2]]),B-12),M+12,y+4.5);y+=6+4.4*(doc.splitTextToSize(T(q[1][q[2]]),B-18).length-1);doc.setFont("helvetica","normal");farbe(GR);z.forEach(function(l){doc.text(l,M+12,y+3.5);y+=4.4});y+=5});
  // Fuß auf jeder Seite
- var N=doc.getNumberOfPages();for(var i=1;i<=N;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);farbe(GR);doc.text(T("Doku-Fix · Wiederholung · "+e.titel),M,H-8);doc.text(i+" / "+N,W-M,H-8,{align:"right"});if(i===1)doc.text(T("Entwurf, fachlich prüfen. Bilder sind KI-erstellte Lehrbilder, keine echten Aufnahmen."),M,H-12)}
+ var N=doc.getNumberOfPages();for(var i=1;i<=N;i++){doc.setPage(i);doc.setFont("helvetica","normal");doc.setFontSize(8);farbe(GR);doc.text(T("Physio-Know · Lernen · "+e.titel),M,H-8);doc.text(i+" / "+N,W-M,H-8,{align:"right"});if(i===1)doc.text(T("Entwurf, fachlich prüfen. Bilder sind KI-erstellte Lehrbilder, keine echten Aufnahmen."),M,H-12)}
  return doc.output("blob")}
 async function pdfTeilen(e,btn){btn.setAttribute("aria-busy","true");
- try{var blob=await pdfBauen(e),name="Wiederholung_"+e.titel.replace(/[^A-Za-zÄÖÜäöüß0-9]+/g,"_").replace(/^_|_$/g,"")+".pdf",f=new File([blob],name,{type:"application/pdf"});
+ try{var blob=await pdfBauen(e),name="Lernen_"+e.titel.replace(/[^A-Za-zÄÖÜäöüß0-9]+/g,"_").replace(/^_|_$/g,"")+".pdf",f=new File([blob],name,{type:"application/pdf"});
   try{var cl=window.claude,dl=cl&&cl.use?await cl.use("downloads"):null;if(dl){await dl.save({filename:name,data:blob});return}}catch(x){if(x&&x.code==="declined")return}
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:e.titel});return}}catch(x){if(x&&x.name==="AbortError")return}
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
@@ -481,7 +498,7 @@ var Quiz=(function(){
   b.title=v?"Buddy an: tippen zum Ausschalten":"Buddy aus: tippen zum Einschalten"}
  function mix(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
  function reset(){queue=Q.map(function(_,i){return i});pos=0;round=1;att=Q.map(function(){return 0});right=0;firstWrong=[];done=0;streak=0}
- function progress(){var rest=queue.length-pos-(answered?1:0),total=done+rest;bar.style.transform="scaleX("+Math.max(.02,done/Math.max(total,1))+")";cnt.textContent=round===1?(pos+1)+" / "+Q.length:"Wiederholung "+(pos+1)+" / "+queue.length}
+ function progress(){var rest=queue.length-pos-(answered?1:0),total=done+rest;bar.style.transform="scaleX("+Math.max(.02,done/Math.max(total,1))+")";cnt.textContent=round===1?(pos+1)+" / "+Q.length:"Übungsrunde "+(pos+1)+" / "+queue.length}
  function sheetZu(){answered=false;sheet.classList.remove("on","ok","no");st.style.setProperty("--sh","0px")}
  function swap(html,after){var old=view.firstElementChild,nu=document.createElement("div");nu.className="wq-card";nu.innerHTML=html;
   if(old&&!RM){old.animate([{opacity:1,transform:"none",filter:"blur(0)"},{opacity:0,transform:"translateX(-6%)",filter:"blur(2px)"}],{duration:180,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"}).onfinish=function(){old.remove()};
@@ -499,7 +516,7 @@ var Quiz=(function(){
   $(".wq-verdict").innerHTML=(ok?ICO.ok:ICO.no)+"<span>"+lines[(i+att[i])%lines.length]+"</span>"+(ok&&streak>=3?"<em>"+streak+" in Folge</em>":"");
   $(".wq-cmp").innerHTML=ok?"":`<div><small>Deine Antwort</small>${E(q[1][a])}</div><div><small>Richtig</small><b>${E(q[1][c])}</b></div>`;
   $(".wq-why").textContent=OHNE(q[3]);
-  var last=pos+1>=queue.length;$('[data-q="weiter"]').textContent=last?"Zur Auswertung":(pos+1===Q.length&&round===1&&queue.length>Q.length?"Zu den Wiederholungen":"Weiter");
+  var last=pos+1>=queue.length;$('[data-q="weiter"]').textContent=last?"Zur Auswertung":(pos+1===Q.length&&round===1&&queue.length>Q.length?"Zur Übungsrunde":"Weiter");
   sheet.classList.add("on",ok?"ok":"no");
   requestAnimationFrame(function(){var sh=sheet.offsetHeight;st.style.setProperty("--sh",sh+"px");var o=card.querySelector(".wq-opts"),t=o.offsetTop+o.offsetHeight-(view.clientHeight-sh)+20;if(t>view.scrollTop)setTimeout(function(){view.scrollTo({top:t,behavior:RM?"auto":"smooth"})},60)});
   Buddy.antwort(ok,streak,unit.id,q[0]);progress();sichern(true);setTimeout(function(){$('[data-q="weiter"]').focus({preventScroll:true})},60)}
@@ -515,19 +532,19 @@ var Quiz=(function(){
   queue=o.queue;pos=o.pos;round=o.round;att=o.att;right=o.right;firstWrong=o.firstWrong||[];done=o.done;streak=o.streak||0;answered=false;
   if(o.ans)weiter();else ask()}
  function fortFrage(o){sheetZu();progress();cnt.textContent="Pause";
-  swap(`<div class="wq-mid"><div class="wq-big">${o.right}<span>/${o.n}</span></div><h3 class="wq-q">Du warst mittendrin.</h3><p>${E(offenText(o))}. ${o.right} ${o.right===1?"Frage":"Fragen"} hattest du bis dahin auf Anhieb richtig.</p><div class="wq-ends"><button class="wq-go" data-q="fort" type="button">Weitermachen</button><button class="wq-ghost" data-q="neu" type="button">Neu anfangen</button></div></div>`)}
+  swap(`<div class="wq-mid"><div class="wq-runde"><span><b>${o.right}</b> von ${o.n} sofort richtig</span></div><h3 class="wq-q">Du warst mittendrin.</h3><p>${E(offenText(o))}. ${o.right} ${o.right===1?"Frage":"Fragen"} hattest du bis dahin auf Anhieb richtig.</p><div class="wq-ends"><button class="wq-go" data-q="fort" type="button">Weitermachen</button><button class="wq-ghost" data-q="neu" type="button">Neu anfangen</button></div></div>`)}
  function pause(){sheetZu();progress();cnt.textContent="Pause";var n=queue.length;
-  swap(`<div class="wq-mid"><div class="wq-big">${right}<span>/${Q.length}</span></div><h3 class="wq-q">Erste Runde geschafft.</h3><p>${n===1?"Eine Frage kommt":n+" Fragen kommen"} jetzt nochmal, mit neu gemischten Antworten. Was wieder falsch ist, kommt so lange, bis es sitzt.</p><button class="wq-go" data-q="rep" type="button">Wiederholung starten</button></div>`)}
+  swap(`<div class="wq-mid"><div class="wq-runde"><span><b>${right}</b> sofort richtig</span><span class="ueb"><b>${n}</b> üben wir jetzt</span></div><h3 class="wq-q">Erste Runde geschafft.</h3><p>${n===1?"Diese Frage kommt":"Diese "+n+" Fragen kommen"} jetzt nochmal, mit neu gemischten Antworten. Was wieder falsch ist, kommt so lange, bis es sitzt.</p><button class="wq-go" data-q="rep" type="button">${n===1?"Eine Frage nochmal":n+" Fragen nochmal"}</button></div>`)}
  function ende(){sheetZu();bar.style.transform="scaleX(1)";cnt.textContent="Fertig";
   var reps=att.reduce(function(s,a){return s+a-1},0),R=lesen(),alt=R[unit.id];
   var heute=new Date(),dat=heute.getFullYear()+"-"+String(heute.getMonth()+1).padStart(2,"0")+"-"+String(heute.getDate()).padStart(2,"0"),fehler=Q.length-right;
   R[unit.id]={right:right,total:Q.length,reps:reps,datum:dat,mal:(alt&&alt.mal||0)+1,best:Math.max(right,alt&&alt.best||0)};schreiben(R);
   Buddy.ende(right,Q.length);var LG=laeufe();LG.push({d:dat,id:unit.id,t:unit.titel,r:right,n:Q.length,w:reps});jSchr(LKEY,LG);offenWeg(unit.id);
-  var ms=monatStat(dat.slice(0,7)),zahl=`<div class="wq-zahl"><div><b>${right}/${Q.length}</b><small>auf Anhieb</small></div><div><b>${fehler}</b><small>Fehler</small></div><div><b>${reps}</b><small>${reps===1?"Wiederholung":"Wiederholungen"}</small></div></div>`+(ms?`<p class="wq-note">Im ${E(MON[heute.getMonth()])} bisher: ${ms.l} ${ms.l===1?"Durchlauf":"Durchläufe"}, ${ms.pct} % auf Anhieb richtig, ${ms.w} Wiederholungen.</p>`:"");
+  var ms=monatStat(dat.slice(0,7)),zahl=`<div class="wq-zahl"><div><b>${right}/${Q.length}</b><small>auf Anhieb</small></div><div><b>${fehler}</b><small>Fehler</small></div><div><b>${reps}</b><small>nachgeübt</small></div></div>`+(ms?`<p class="wq-note">Im ${E(MON[heute.getMonth()])} bisher: ${ms.l} ${ms.l===1?"Durchlauf":"Durchläufe"}, ${ms.pct} % auf Anhieb richtig, ${ms.w} Fragen nachgeübt.</p>`:"");
   var miss=firstWrong.length?`<div class="wq-miss"><h4>Diese Fragen hatten dich erwischt</h4><ol>${firstWrong.filter(function(v,i,a){return a.indexOf(v)===i}).map(function(i){return `<li><span>${E(Q[i][0])}</span><b>${E(Q[i][1][Q[i][2]])}</b></li>`}).join("")}</ol></div>`:"";
   swap(`<h3 class="wq-q">Auswertung</h3><div class="wq-ausw"></div><p class="wq-note">Antippen spielt die Auswertung nochmal ab.</p>${zahl}${miss}<div class="wq-ends"><button class="wq-go" data-q="neu" type="button">Quiz neu starten</button><button class="wq-ghost" data-q="zu" type="button">Zurück zur Einheit</button></div>`,function(nu){
    var el=nu.querySelector(".wq-ausw"),p={right:right,total:Q.length,attempts:att.slice()};
-   var fb=function(){el.style.cssText="padding:20px;color:#fff";el.textContent=right+" von "+Q.length+" auf Anhieb, "+reps+(reps===1?" Wiederholung":" Wiederholungen")+"."};
+   var fb=function(){el.style.cssText="padding:20px;color:#fff";el.textContent=right+" von "+Q.length+" auf Anhieb, "+reps+" nachgeübt."};
    var go=function(){try{window.zeigeAuswertung(el,p)}catch(e){fb()}};
    if(window.zeigeAuswertung)go();else{var s=document.createElement("script");s.src="fortbildung/auswertung.js";s.onload=go;s.onerror=fb;document.head.append(s)}})}
  function auf(e){bauen();unit=e;Buddy.einheit(e.id);buddyKnopf(false);Q=e.fragen;reset();st.hidden=false;document.documentElement.classList.add("wi-auf");

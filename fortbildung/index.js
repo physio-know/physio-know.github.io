@@ -7,7 +7,7 @@ window.WDH_INDEX=[
   "datei": "fortbildung/2026-W50.js",
   "titel": [
    "Lumbale Spinalkanalstenose",
-   "Frozen Shoulder (Wiederholung)",
+   "Frozen Shoulder",
    "Vordere Kreuzbandruptur",
    "Distale Radiusfraktur",
    "Neu: Welches Training stärkt die Knochen?"
