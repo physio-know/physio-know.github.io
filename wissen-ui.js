@@ -74,7 +74,7 @@ ${aus?WI_langHtml(e,k,id,str):`<section class="wi-karte"><h2>Auf einen Blick</h2
 <section class="wi-karte wi-q">Quellen: ${q.length?WI_esc(q.join(", ")):"Lehrbuchwissen, Leitlinie noch prüfen"}. ${e.geprueft?"Fachlich geprüft am "+WI_esc(e.geprueft.split("-").reverse().join("."))+".":"Entwurf, fachlich prüfen."}</section>`}</div></div></div>`}
 /* Wissen: ausführliche Ansicht je Krankheitsbild (WI_KL[id].aus) mit Begriffsfenstern (WI_KL[id].info), seit v228 */
 function WI_tx(t,k){let info=(k&&k.info)||{};return WI_esc(t).replace(/(\d)–(\d)/g,"$1\u2060–\u2060$2").replace(/\[\[([^|\]]+)\|([^\]]+)\]\]([.,;:)]?)/g,(m,a,key,z)=>info[key]?`<span class="wi-nb"><span role="button" tabindex="0" class="wi-i" data-wi-info="${key}" aria-haspopup="dialog" aria-expanded="false">${a}</span>${z}</span>`:a+z)}
-var WI_EV={nein:["Nicht empfohlen","ev-schwach"],gut:["Gut belegt","ev-gut"],mittel:["Mäßig belegt","ev-mittel"],schwach:["Schwach belegt","ev-schwach"],exp:["Expertenmeinung","ev-exp"],kurs:["Aus der Praxis","ev-exp"]};
+var WI_EV={nein:["Nicht empfohlen","ev-schwach"],gut:["Gut belegt","ev-gut"],mittel:["Mäßig belegt","ev-mittel"],schwach:["Schwach belegt","ev-schwach"],exp:["Expertenmeinung","ev-exp"],kurs:["Aus der Praxis","ev-exp"],unklar:["Unklar","ev-exp"]};
 function WI_evChip(s){let e=WI_EV[s];return e?`<span class="wi-ev ${e[1]}">${e[0]}</span>`:""}
 function WI_blocks(arr,k){return(arr||[]).map((b)=>{
  if(b.h3)return `<h3>${WI_tx(b.h3,k)}</h3>`;
