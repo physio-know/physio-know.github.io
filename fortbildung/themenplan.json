@@ -616,6 +616,43 @@
  ],
  "wochen": [
   {
+   "kw": "2026-W51",
+   "einheiten": [
+    {
+     "id": "w51-sh05",
+     "kb": "SH05",
+     "art": "kb",
+     "titel": "Schulterinstabilität und Luxation"
+    },
+    {
+     "id": "w51-ks",
+     "kb": "WS01",
+     "art": "wdh",
+     "titel": "Nicht-spezifischer Kreuzschmerz"
+    },
+    {
+     "id": "w51-kn05",
+     "kb": "KN05",
+     "art": "kb",
+     "titel": "Meniskusläsion"
+    },
+    {
+     "id": "w51-fu01",
+     "kb": "FU01",
+     "art": "kb",
+     "titel": "Plantarfasziopathie: Fersenschmerz"
+    },
+    {
+     "id": "w51-ed",
+     "kb": "",
+     "art": "neu",
+     "titel": "Neu: Physiotherapie als Erstkontakt in der Notaufnahme",
+     "thema": "Machado 2026, RESHAP-ED, Lancet (28.08.2026)"
+    }
+   ],
+   "notiz": "Wiederholung WS01 (ältestes fälliges W47-Thema). Bilder: Bankart-MRT, Hill-Sachs-MRT, Meniskus-MRT, Plantarfaszie-Ultraschall, Illustration Notaufnahme; Kreuzschmerz nutzt das W47-MRT."
+  },
+  {
    "kw": "2026-W50",
    "einheiten": [
     {
@@ -811,9 +848,11 @@
   },
   "WS01": {
    "zuerst": "2026-W47",
-   "wiederholt": [],
-   "faellig": "2026-W50",
-   "notiz": "NICE NG59 Update 07/2026 schon drin"
+   "wiederholt": [
+    "2026-W51"
+   ],
+   "faellig": "2027-W07",
+   "notiz": "1. Wiederholung W51"
   },
   "SG04": {
    "zuerst": "2026-W47",
@@ -934,6 +973,27 @@
    "wiederholt": [],
    "faellig": "2026-W53",
    "notiz": "Neu aus der Forschung, Karte IM08 (Lu 2026 BMJ)"
+  },
+  "SH05": {
+   "zuerst": "2026-W51",
+   "wiederholt": [],
+   "faellig": "2027-W02"
+  },
+  "KN05": {
+   "zuerst": "2026-W51",
+   "wiederholt": [],
+   "faellig": "2027-W02"
+  },
+  "FU01": {
+   "zuerst": "2026-W51",
+   "wiederholt": [],
+   "faellig": "2027-W02"
+  },
+  "RESHAP-ED-2026": {
+   "zuerst": "2026-W51",
+   "wiederholt": [],
+   "faellig": "2027-W02",
+   "notiz": "Neu aus der Forschung: Physio als Erstkontakt in der Notaufnahme (Machado 2026 Lancet)"
   }
  },
  "forschung": [
@@ -941,6 +1001,7 @@
   "2026-W47: NICE NG59 Rückzug psychologische Therapie (in WS01)",
   "2026-W48: AHA/ASA 2026 Leitlinie Schlaganfall-Reha (in NE01)",
   "2026-W49: Berufsreform PhyThBRefG und HiB-Entwurf (Direktzugang Modellvorhaben, Absetzungen)",
-  "2026-W50: Lu 2026 BMJ-NMA Training und Knochendichte (in IM08); Meng 2026 BMJ-NMA Frozen Shoulder (in SH04-Wiederholung)"
+  "2026-W50: Lu 2026 BMJ-NMA Training und Knochendichte (in IM08); Meng 2026 BMJ-NMA Frozen Shoulder (in SH04-Wiederholung)",
+  "2026-W51: Machado 2026 Lancet RESHAP-ED, Physiotherapie als Erstkontakt in der Notaufnahme"
  ]
 }

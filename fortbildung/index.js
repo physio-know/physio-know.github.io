@@ -1,6 +1,19 @@
 /* Wochenliste für Wissen › Wiederholung, neueste zuerst. */
 window.WDH_INDEX=[
  {
+  "kw": "2026-W51",
+  "von": "2026-12-14",
+  "bis": "2026-12-20",
+  "datei": "fortbildung/2026-W51.js",
+  "titel": [
+   "Schulterinstabilität und Luxation",
+   "Nicht-spezifischer Kreuzschmerz",
+   "Meniskusläsion",
+   "Plantarfasziopathie: Fersenschmerz",
+   "Neu: Physiotherapie als Erstkontakt in der Notaufnahme"
+  ]
+ },
+ {
   "kw": "2026-W50",
   "von": "2026-12-07",
   "bis": "2026-12-13",
