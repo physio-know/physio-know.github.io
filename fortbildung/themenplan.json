@@ -616,6 +616,43 @@
  ],
  "wochen": [
   {
+   "kw": "2026-W52",
+   "einheiten": [
+    {
+     "id": "w52-ws06",
+     "kb": "WS06",
+     "art": "kb",
+     "titel": "Zervikale Radikulopathie"
+    },
+    {
+     "id": "w52-ach",
+     "kb": "SG04",
+     "art": "wdh",
+     "titel": "Achillessehnen-Tendinopathie"
+    },
+    {
+     "id": "w52-hu04",
+     "kb": "HU04",
+     "art": "kb",
+     "titel": "Gluteale Tendinopathie: seitlicher Hüftschmerz"
+    },
+    {
+     "id": "w52-hg04",
+     "kb": "HG04",
+     "art": "kb",
+     "titel": "Skaphoidfraktur"
+    },
+    {
+     "id": "w52-af",
+     "kb": "",
+     "art": "neu",
+     "titel": "Neu: Training senkt Vorhofflimmern",
+     "thema": "Nes 2026, NEXAF, BMJ (02.12.2026): Training bei Vorhofflimmern"
+    }
+   ],
+   "notiz": "Wiederholung SG04 (ältestes fälliges W47-Thema), ergänzt um Malliaras 2026 (Inject-Studie, BMJ 28.10.2026). Bilder: HWS-MRT axial, Hüft-MRT koronar, Skaphoid-Röntgen und -MRT, Illustration Ergometertraining; Achillessehne nutzt das W47-Ultraschallbild."
+  },
+  {
    "kw": "2026-W51",
    "einheiten": [
     {
@@ -856,8 +893,11 @@
   },
   "SG04": {
    "zuerst": "2026-W47",
-   "wiederholt": [],
-   "faellig": "2026-W50"
+   "wiederholt": [
+    "2026-W52"
+   ],
+   "faellig": "2027-W07",
+   "notiz": "1. Wiederholung W52 mit Inject-Studie (Malliaras 2026 BMJ)"
   },
   "HG02": {
    "zuerst": "2026-W47",
@@ -994,6 +1034,27 @@
    "wiederholt": [],
    "faellig": "2027-W02",
    "notiz": "Neu aus der Forschung: Physio als Erstkontakt in der Notaufnahme (Machado 2026 Lancet)"
+  },
+  "WS06": {
+   "zuerst": "2026-W52",
+   "wiederholt": [],
+   "faellig": "2027-W02"
+  },
+  "HU04": {
+   "zuerst": "2026-W52",
+   "wiederholt": [],
+   "faellig": "2027-W02"
+  },
+  "HG04": {
+   "zuerst": "2026-W52",
+   "wiederholt": [],
+   "faellig": "2027-W02"
+  },
+  "NEXAF-2026": {
+   "zuerst": "2026-W52",
+   "wiederholt": [],
+   "faellig": "2027-W02",
+   "notiz": "Neu aus der Forschung: Training bei Vorhofflimmern (Nes 2026 BMJ)"
   }
  },
  "forschung": [
@@ -1002,6 +1063,7 @@
   "2026-W48: AHA/ASA 2026 Leitlinie Schlaganfall-Reha (in NE01)",
   "2026-W49: Berufsreform PhyThBRefG und HiB-Entwurf (Direktzugang Modellvorhaben, Absetzungen)",
   "2026-W50: Lu 2026 BMJ-NMA Training und Knochendichte (in IM08); Meng 2026 BMJ-NMA Frozen Shoulder (in SH04-Wiederholung)",
-  "2026-W51: Machado 2026 Lancet RESHAP-ED, Physiotherapie als Erstkontakt in der Notaufnahme"
+  "2026-W51: Machado 2026 Lancet RESHAP-ED, Physiotherapie als Erstkontakt in der Notaufnahme",
+  "2026-W52: Nes 2026 BMJ NEXAF, Training bei Vorhofflimmern; Malliaras 2026 BMJ Inject-Studie (in SG04-Wiederholung)"
  ]
 }

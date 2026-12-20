@@ -1,6 +1,19 @@
 /* Wochenliste für Wissen › Wiederholung, neueste zuerst. */
 window.WDH_INDEX=[
  {
+  "kw": "2026-W52",
+  "von": "2026-12-21",
+  "bis": "2026-12-27",
+  "datei": "fortbildung/2026-W52.js",
+  "titel": [
+   "Zervikale Radikulopathie",
+   "Achillessehnen-Tendinopathie",
+   "Gluteale Tendinopathie: seitlicher Hüftschmerz",
+   "Skaphoidfraktur",
+   "Neu: Training senkt Vorhofflimmern"
+  ]
+ },
+ {
   "kw": "2026-W51",
   "von": "2026-12-14",
   "bis": "2026-12-20",
