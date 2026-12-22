@@ -1,9 +1,10 @@
 # Stand Physio-Know
 
-Zuletzt aktualisiert: 22.12.2026. Live ist `pk-v30`.
+Zuletzt aktualisiert: 22.12.2026. Live ist `pk-v31`.
 
 ## Zuletzt gemacht
 
+- 22.12.: Lerneinheit Reflexe prüfen am ganzen Körper (Lernen › Techniken › Reflexe)
 - 22.12.: Lerneinheit Muskelfunktionstest ohne doppelte Fotos, fachlich geprüft
 - 22.12.: Lerneinheit Muskelfunktionstest nach Janda mit Bildern und Videos (Lernen › Techniken › Muskeltest)
 - 13.12.: Lerninhalte für KW 51
@@ -20,7 +21,7 @@ Lerneinheit Muskelfunktionstest nach Janda
 
 ## Offen
 
-- [ ] Lerneinheit Reflexe (Branch `entwurf-reflexe`, nicht live): wartet auf Prüfung und Freigabe
+- [ ] Lerneinheit Reflexe: live als Entwurf, Bruno prüft in der App
 - [ ] Fachlich prüfen, noch Entwurf: SZ01, NE01, NE02, NE03, NE04, NE13, NE14, HU02, KN01, KN02
 - [ ] Branch `entwurf-sz01-noziplastisch` prüfen, die Karte ist inzwischen live
 
