@@ -28,7 +28,7 @@ function monatBlock(m,titel,cls){var s=monatStat(m);
  return `<section class="wd-mon${cls||""}"><h2>${E(titel)}</h2><div class="wd-mon-g"><div><b>${s.l}</b><small>Durchläufe</small></div><div><b>${s.ein}</b><small>Einheiten</small></div><div><b>${s.pct} %</b><small>auf Anhieb richtig</small></div><div><b>${s.f}</b><small>Fehler in Runde 1</small></div><div><b>${s.w}</b><small>Fragen nachgeübt</small></div><div><b>${s.wd}</b><small>Einheiten erneut gemacht</small></div></div>${s.schwach.length?`<p class="wd-mon-s">Am meisten Fehler: ${s.schwach.map(function(u){return E(u.t)+" ("+u.r+"/"+u.n+")"}).join(" · ")}</p>`:""}</section>`}
 function lade(src,cb){if(ladend[src])return;ladend[src]=1;var s=document.createElement("script");s.src=src;s.onload=cb||null;s.onerror=function(){ladend[src]=0};document.head.append(s)}
 function index(){if(window.WDH_INDEX){IDX=window.WDH_INDEX;return IDX}lade("fortbildung/index.js?t="+Date.now(),function(){IDX=window.WDH_INDEX||[];if(WI_st.modus==="wdh")WI_zeige()});return null}
-var PFADE={pnf:"fortbildung/techniken-pnf.js",tape:"fortbildung/techniken-tape.js",studien:"fortbildung/techniken-studien.js"},PFAD_NAME={pnf:"PNF",tape:"Tape",studien:"Studien"};
+var PFADE={pnf:"fortbildung/techniken-pnf.js",tape:"fortbildung/techniken-tape.js",janda:"fortbildung/techniken-janda.js",studien:"fortbildung/techniken-studien.js"},PFAD_NAME={pnf:"PNF",tape:"Tape",janda:"Muskeltest",studien:"Studien"};
 function woche(kw){if(PFADE[kw]){if(!W[kw])lade(PFADE[kw]);return W[kw]}var e=(IDX||[]).find(function(x){return x.kw===kw});if(!W[kw]&&e)lade(e.datei);return W[kw]}
 function alleE(w){return w?(w.einheiten||[]).concat(w.anatomie||[],(w.techniken||[]).filter(function(x){return !x.bald})):[]}
 function heuteKw(){var d=new Date(),t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);var j=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+"-W"+String(Math.ceil(((t-j)/864e5+1)/7)).padStart(2,"0")}
@@ -152,6 +152,7 @@ var ICO={ok:'<svg viewBox="0 0 24 24" class="wq-mk"><path d="M5 12.5l4.5 4.5L19 
 .wd-figs figure{margin:0}
 .wd-figs figure:only-child{grid-column:1/-1;max-width:600px}
 .wd-figs img{width:100%;display:block;border-radius:14px;background:#000;aspect-ratio:1/1;object-fit:contain}
+.wd-vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;margin-top:10px}.wd-vids figure{margin:0;max-width:720px}.wd-vids video{width:100%;display:block;border-radius:14px;background:var(--seite);aspect-ratio:16/9;object-fit:cover}.wd-vids figcaption{font-size:.875rem;color:var(--schrift2);line-height:1.45;margin-top:8px}.wd-vids figcaption b{color:var(--schrift)}
 .wd-figs img.hoch{aspect-ratio:auto;background:none}
 .wd-figs figcaption{font-size:.875rem;color:var(--schrift2);line-height:1.45;margin-top:8px}
 .wd-figs figcaption b{color:var(--schrift)}
@@ -268,7 +269,7 @@ var h=wahl+`<div class="wd-pfad"><div><b>${E(w.titel)}</b><span>${E(w.unter||"")
 function seiteListe(){
  var l=index(),z=WI_st.wdhZweig==="ana"||WI_st.wdhZweig==="tech"?WI_st.wdhZweig:"kl",feld=z==="ana"?"anatomie":"einheiten";
  var kopf=`<div class="wi-seite"><button class="wi-zur" data-a="zu">‹ Mehr</button><h1>Wissen</h1><p class="wi-unter">Jede Woche neue Einheiten mit Quiz</p>${WI_umschWdh()}
- <div class="wd-zweig" role="tablist"><button role="tab" data-zweig="kl" aria-selected="${z==="kl"}"><b>Krankheitslehre</b><small>Krankheitsbilder und Forschung</small></button><button role="tab" data-zweig="ana" aria-selected="${z==="ana"}"><b>Anatomie</b><small>Gelenke und Regionen</small></button><button role="tab" data-zweig="tech" aria-selected="${z==="tech"}"><b>Techniken</b><small>PNF, Tape, Studien</small></button></div>`;
+ <div class="wd-zweig" role="tablist"><button role="tab" data-zweig="kl" aria-selected="${z==="kl"}"><b>Krankheitslehre</b><small>Krankheitsbilder und Forschung</small></button><button role="tab" data-zweig="ana" aria-selected="${z==="ana"}"><b>Anatomie</b><small>Gelenke und Regionen</small></button><button role="tab" data-zweig="tech" aria-selected="${z==="tech"}"><b>Techniken</b><small>PNF, Tape, Muskeltest, Studien</small></button></div>`;
  if(z==="tech")return kopf+pfadListe()+`</div>`;
  if(!l)return kopf+`<p class="wd-hinweis">Lade die Einheiten …</p></div>`;
  var kw=aktuelleKw(),w=woche(kw),meta=l.find(function(x){return x.kw===kw})||{},liste=w?(w[feld]||[]):null;
@@ -296,6 +297,7 @@ var musN=0;function block(b){var h=b.t?`<h3>${E(b.t)}</h3>`:"";
  if(b.bars)h+=`<div class="wd-bars">${b.bars.map(function(r){return `<div><b><span>${E(r[0])}</span><span>${E(r[2]||"")}</span></b><i><em style="width:${+r[1]}%"></em></i></div>`}).join("")}</div>`;
  if(b.tab)h+=`<div class="wd-tab">${b.tab.map(function(r){return `<div>${TX(r[0])}</div><div>${TX(r[1])}</div>`}).join("")}</div>`;
  if(b.fig)h+=`<div class="wd-figs">${b.fig.map(function(f){return `<figure><img src="${E(f.src)}" alt="${E(f.alt||"")}" loading="lazy"${f.hoch?' class="hoch"':""}><figcaption><b>${E(f.t)}</b> ${E(f.c||"")}</figcaption></figure>`}).join("")}</div>`;
+ if(b.vid)h+=`<div class="wd-vids">${b.vid.map(function(v){return `<figure><video src="${E(v.src)}" poster="${E(v.poster||"")}" aria-label="${E(v.t)}" muted loop playsinline controls preload="metadata"${matchMedia("(prefers-reduced-motion:reduce)").matches?"":" autoplay"}></video><figcaption><b>${E(v.t)}.</b> ${E(v.c||"")}</figcaption></figure>`}).join("")}</div>`;
  if(b.foto&&b.foto.src)h+=`<figure class="wd-skizze"><img src="${E(b.foto.src)}" alt="${E(b.foto.t)}" loading="lazy"><figcaption><b>Skizze · Foto folgt (${E(b.foto.id)})</b> ${E(b.foto.t)}</figcaption></figure>`;
  else if(b.foto)h+=`<figure class="wd-platz"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><figcaption><b>Foto folgt · ${E(b.foto.id)}</b><span>${E(b.foto.t)}</span><small>${E(b.foto.x||"")}</small></figcaption></figure>`;
  if(b.s)h+=`<ol class="wd-s">${b.s.map(function(x){return `<li>${TX(x)}</li>`}).join("")}</ol>`;
