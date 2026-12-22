@@ -1,9 +1,10 @@
 # Stand Physio-Know
 
-Zuletzt aktualisiert: 22.12.2026. Live ist `pk-v31`.
+Zuletzt aktualisiert: 22.12.2026. Live ist `pk-v32`.
 
 ## Zuletzt gemacht
 
+- 22.12.: Clip für Patienten beim subakromialen Schmerzsyndrom (SH01), über dem Patientenblatt, fachlich geprüft
 - 22.12.: Lerneinheit Reflexe prüfen am ganzen Körper (Lernen › Techniken › Reflexe)
 - 22.12.: Lerneinheit Muskelfunktionstest ohne doppelte Fotos, fachlich geprüft
 - 22.12.: Lerneinheit Muskelfunktionstest nach Janda mit Bildern und Videos (Lernen › Techniken › Muskeltest)
