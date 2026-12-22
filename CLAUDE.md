@@ -10,7 +10,7 @@ Dieses Repo ist öffentlich. Keine Patientendaten, nichts Persönliches. Den akt
 - `daten/`: Krankheitsbilder, Tests, Quellen, Verordnung
 - `wissen/`, `patienteninfo/`, `fortbildung/`: Bilder, Patientenblätter, Wochenlektionen
 - `anatomie.js` mit den `.wasm`-Dateien: 3D-Modell
-- `sw.js`: Bei jeder Änderung `V` hochzählen (zuletzt `pk-v29`) und neue Dateien eintragen.
+- `sw.js`: Bei jeder Änderung `V` hochzählen (zuletzt `pk-v30`) und neue Dateien eintragen.
 
 ## Wo wird was gepflegt?
 
